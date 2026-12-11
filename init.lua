@@ -675,11 +675,11 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 -- Auto-read external updates for buffers
 vim.opt.autoread = true
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
-	callback = function()
+	callback = vim.schedule_wrap(function()
 		if vim.fn.mode() ~= "c" then
 			vim.cmd("checktime")
 		end
-	end,
+	end),
 })
 vim.api.nvim_create_autocmd("FileChangedShellPost", {
 	callback = function()

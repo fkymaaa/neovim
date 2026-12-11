@@ -6,7 +6,16 @@ return {
 	},
 	event = { "BufReadPost", "BufNewFile" },
 	config = function()
-		require("dropbar").setup({})
+		local opts = {}
+		if vim.fn.exists("##BufModifiedSet") == 0 then
+			-- このバージョンでは Markdown 用にバッファローカルのイベントも必要。
+			opts.bar = {
+				update_events = {
+					buf = { "BufWritePost", "FileChangedShellPost", "TextChanged", "ModeChanged" },
+				},
+			}
+		end
+		require("dropbar").setup(opts)
 		vim.keymap.set("n", "<leader>db", function()
 			pcall(require("dropbar.api").pick)
 		end, { desc = "Dropbar: pick" })
